@@ -1,48 +1,40 @@
-# Tablut Rules Workspace
+# JC4004 Team 05 Tablut Bot
 
-This workspace separates the teacher's official files from the team's rules
-implementation.
+This repository contains the merged implementation of the five-person Team 05
+submission for the JC4004 Computational Intelligence coursework. Members A, B,
+C and D have delivered the rules, search, attacker evaluation, defender
+evaluation, tests and experiment evidence described below. Member E uses this
+tree as the basis for the final report, release package and tournament checks.
 
-## File ownership
+## Repository layout
 
-- `original/`: reference files copied from the teacher; do not edit.
-- `tablut_bot/rules.py`: write the rules implementation here.
-- `tests/test_rules.py`: write rules tests here.
-- `probes/`: exploratory scripts that call the official referee.
-- `rules_contract.md`: shared interface agreement with the other modules.
-- `report/rules-notes.md`: personal notes and report evidence.
+- `original/`: unmodified course reference files (`Tablut.py`, `Team00.py`,
+  `requirements.txt`). Do not edit.
+- `Team05.py`: official no-argument entry point that exports `Player`.
+- `tablut_bot/`: the bot package:
+  - `rules.py`: member A, legal moves, captures, terminal and repetition.
+  - `search.py`: member B, iterative-deepening alpha-beta and time fallback.
+  - `attack.py`: member C, attacker static evaluation.
+  - `defense.py`: member D, defender static evaluation.
+  - `player.py`: the shared tournament `Player` that wires the modules together.
+- `tests/`: unit tests for rules, search, attacker and defender.
+- `experiments/`: reproducible ablation, tuning and replay scripts plus CSVs.
+- `probes/`: official-referee comparison scripts.
+- `report/`: each member's working notes and draft report material.
+- `rules_contract.md`: shared interfaces between the rules and search layers.
 
-## Commands
+## Run the checks
 
-Run the official-referee probe:
-
-```bash
-python3 probes/probe_rules.py
-```
-
-Run the rules tests:
+Run the complete test suite from the repository root:
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-After implementing `legal_moves`, compare every opening move with the official
-referee:
+Run a complete referee-controlled self-play game:
 
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 probes/verify_legal_moves.py
-```
-
-Compare a complete generated playout with the official referee:
-
-```bash
-PYTHONDONTWRITEBYTECODE=1 python3 probes/verify_after_move.py
-```
-
-Run a complete referee-controlled game using the safe Team 05 entry point:
-
-```bash
-PYTHONPATH=original:. PYTHONDONTWRITEBYTECODE=1 python3 - <<'PY'
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=original:. python3 - <<'PY'
 from Tablut import Tablut
 from Team05 import Player
 
@@ -51,3 +43,39 @@ game.play(Player(), Player())
 print("winner:", game.winner)
 PY
 ```
+
+Replay and verify the committed defender experiments:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m experiments.verify_defense
+```
+
+Re-run the defender experiment grid into a new output directory:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m experiments.defense_benchmark defense_rerun --workers 10
+```
+
+Re-run the attacker experiment suite:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 experiments/attack_ablation.py --suite-only
+```
+
+## Member deliverables
+
+| Member | Code | Tests and evidence |
+|---|---|---|
+| A | `tablut_bot/rules.py` | `tests/test_rules.py`, `tests/test_captures.py`, `tests/test_after_move.py`, `tests/test_outcome.py`, `report/rules-notes.md` |
+| B | `tablut_bot/search.py`, `tablut_bot/player.py` | `tests/test_search.py`, `report/search-notes.md` |
+| C | `tablut_bot/attack.py` | `tests/test_attack.py`, `experiments/attack_ablation.py`, `experiments/attack_tuning.py`, `report/attack-notes.md`, `report/attacker-report-draft.md` |
+| D | `tablut_bot/defense.py` | `tests/test_defense.py`, `experiments/defense_benchmark.py`, `experiments/verify_defense.py`, `report/defense-notes.md` |
+
+## Remaining integration work
+
+- Reconcile report statements with the latest merged experiment results.
+- Produce `Report05.pdf` and the final `Team05.py` release bundle.
+- Validate the release bundle in a clean Python 3.12 directory with only the
+  course reference files.
+- Run final attacker/defender role-swapped experiments and confirm all
+  tournament constraints before submission.

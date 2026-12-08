@@ -265,17 +265,19 @@ rather than on a cliff.
 
 With `attack.py` in place, `player.py` picks `evaluate_attack` up through its
 optional import, so the release entry point now plays with the attacker
-evaluator.  One complete game under the official referee
-(`Tablut.play(Player(), Player())`, defender side still without an
-evaluator) finished with "Attackers won" after 12 rounds in 33 wall-clock
-seconds for both sides together: no illegal move, no exception, no time
-forfeit.  The defender half of that game is member 4's pending slot.
+evaluator.  An earlier build, where the defender side still had no evaluator,
+finished one complete official-referee game with "Attackers won" after 12
+rounds in 33 wall-clock seconds for both sides together.  That result predates
+member 4's defender, so it must not be quoted as the final integration result.
+On the current merged code, official self-play with both evaluators finishes
+with the defender winning in 4 rounds on this machine; see member 4's
+`defense-notes.md` for the latest controlled results.
 
 ## Pending Follow-ups
 
-- Re-run the self-play ablation against member 4's `evaluate_defense`
-  instead of the no-evaluator baseline once `defense.py` exists; the current
-  table only measures the attacker against a weak fixed opponent.
+- Re-run the self-play ablation against member 4's `evaluate_defense` instead
+  of the no-evaluator baseline; member 4's current controlled results are in
+  `experiments/defense_*.csv` and member 5 should combine both datasets.
 - Measure the achieved search depth and node count with the real evaluator
   together with member 2: measured per-move cost from the opening is about
   0.4 s at depth 2, 8.2 s at depth 3 and over 60 s at depth 4, so the

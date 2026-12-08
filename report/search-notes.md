@@ -92,7 +92,7 @@ These tests are run with:
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-The full development suite currently passes 57 tests. A complete self-play game
+The full development suite currently passes 79 tests. A complete self-play game
 under the official referee also finishes without an illegal move, exception, or
 time forfeit.
 

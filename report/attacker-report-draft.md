@@ -1,6 +1,6 @@
 # Attacker Section — Draft For The Team Report (Member 3)
 
-Status: draft, results complete.  Member 5 merges this into the shared
+Status: draft, pending reconciliation with the merged defender.  Member 5 merges this into the shared
 report.  Working evidence lives in `report/attack-notes.md`; raw data in
 `experiments/attack_ablation.csv` and `experiments/attack_tuning.csv`.
 
@@ -94,8 +94,12 @@ into a 300-ply draw (siege overpaid against escape coverage and material
 safety); 0.7 gains two plies on one axis only.  The default weights are
 kept under a "clear win on both starts" adoption rule.
 
-Integration: `Tablut.play(Player(), Player())` finished "Attackers won",
-12 rounds, 33 s total, no illegal move, exception, or time forfeit.
+Integration: an earlier build in which the defender side still used no
+evaluator finished "Attackers won" after 12 rounds in 33 s total. After member
+4's defender was merged, the current official self-play with both evaluators
+finishes with the defender winning in 4 rounds on this machine. The final
+report must use the latest joint run rather than the earlier attacker-only
+result; member 4's `defense-notes.md` records the current controlled evidence.
 
 ## 5. Testing Experience (failure cases that changed the design)
 
@@ -132,7 +136,9 @@ Integration: `Tablut.play(Player(), Player())` finished "Attackers won",
 ## 6. Limitations And Integration Plan
 
 The tables measure the attacker against a weak fixed opponent, not against
-member 4's defender; the ablation must be re-run once `defense.py` exists.
+member 4's defender.  Member 4's current controlled results are in
+`experiments/defense_*.csv`; member 5 should combine both datasets for the
+final report.
 Measured per-move cost with the real evaluator is about 0.4 s at depth 2,
 8.2 s at depth 3 and over 60 s at depth 4 from the opening, so the release
 1.5 s allowance completes only depth 2 there; a six-ply king march stays
