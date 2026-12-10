@@ -1,0 +1,4 @@
+game,matchup,attacker,defender,winner,reason,attacker_points,defender_points,rounds,plies,attacker_seconds,defender_seconds,attacker_max_move,defender_max_move,attacker_depth,defender_depth,attacker_crashes,defender_crashes,attacker_illegal,defender_illegal,game_seconds
+1,full-vs-full,eval,eval,A,king_captured,1.0,0.0,42,83,48.46,48.46,1.5,1.5,3,3,0,0,0,0,96.93
+2,full-vs-full,eval,eval,D,king_escaped,0.0,1.0,18,36,27.0,25.15,1.501,1.501,3,3,0,0,0,0,52.15
+3,full-vs-full,eval,eval,draw,repetition,0.5,0.5,92,184,57.3,57.3,1.5,1.5,3,3,0,0,0,0,114.63

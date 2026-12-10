@@ -1,0 +1,29 @@
+cProfile: attacker evaluate_attack, order_moves=True, 1.5s
+         2174671 function calls (2169013 primitive calls) in 1.500 seconds
+
+   Ordered by: cumulative time
+   List reduced from 49 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    1.500    1.500 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:263(choose_move)
+        3    0.000    0.000    1.500    0.500 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\experiments\profile_search.py:61(_recording_root_search)
+        3    0.004    0.001    1.500    0.500 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:206(_root_search)
+ 5826/168    0.085    0.000    1.493    0.009 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:128(_minimax)
+     5829    0.368    0.000    0.399    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:20(legal_moves)
+    33341    0.056    0.000    0.332    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:79(_move_order_key)
+    33341    0.024    0.000    0.278    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:196(apply_legal_move)
+     5386    0.008    0.000    0.278    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:31(_bounded_eval)
+     5386    0.007    0.000    0.266    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\attack.py:281(evaluate_attack)
+     5386    0.112    0.000    0.257    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\attack.py:246(attack_components)
+    33341    0.097    0.000    0.167    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:130(_apply_captures)
+    33341    0.166    0.000    0.166    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:44(_find_king)
+    33341    0.089    0.000    0.104    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\search.py:56(_captures_near_landing)
+     5825    0.080    0.000    0.102    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:210(outcome)
+    33341    0.031    0.000    0.087    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:76(_move_without_captures)
+   133868    0.054    0.000    0.068    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:96(_in_bounds)
+     5386    0.041    0.000    0.065    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\attack.py:127(_siege_term)
+    33341    0.056    0.000    0.056    0.000 C:\Users\13279\Downloads\JC4004-Tablut-Team05-main (1)\JC4004-Tablut-Team05-main1\tablut_bot\rules.py:81(<listcomp>)
+   600361    0.042    0.000    0.042    0.000 {method 'append' of 'list' objects}
+   565726    0.035    0.000    0.035    0.000 {built-in method builtins.len}
+
+
