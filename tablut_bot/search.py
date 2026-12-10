@@ -244,7 +244,7 @@ def _root_search(
             child,
             not is_attacker,
             depth - 1,
-            float("-inf"),
+            best_score if pruning else float("-inf"),
             float("inf"),
             is_attacker,
             seen,

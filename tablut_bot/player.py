@@ -2,7 +2,7 @@
 
 from time import perf_counter
 
-from .rules import Board, Move, legal_moves, state_key
+from .rules import Board, Move, apply_legal_move, legal_moves, state_key
 from .search import choose_move
 
 try:
@@ -14,6 +14,27 @@ try:
     from .defense import evaluate_defense
 except ImportError:
     evaluate_defense = None
+
+
+# The defender first sees the board after the opening attacker move.
+OPENING = (
+    "...AAA...",
+    "....A....",
+    "....D....",
+    "A...D...A",
+    "AADDKDDAA",
+    "A...D...A",
+    "....D....",
+    "....A....",
+    "...AAA...",
+)
+
+
+def _follows_official_opening(key):
+    return any(
+        state_key(apply_legal_move(OPENING, move), False) == key
+        for move in legal_moves(OPENING, True)
+    )
 
 
 class Player:
@@ -53,19 +74,25 @@ class Player:
     def _play(self, board: Board, is_attacker: bool, evaluate) -> Move:
         start = perf_counter()
         try:
-            self.seen_positions.add(state_key(board, is_attacker))
+            key = state_key(board, is_attacker)
+            if not is_attacker and not self.seen_positions and _follows_official_opening(key):
+                self.seen_positions.add(state_key(OPENING, True))
+            self.seen_positions.add(key)
+
             if self.remaining_seconds <= 0.0:
-                return self._fallback_move(board, is_attacker)
-            deadline = start + max(0.0, self._allowance())
-            try:
-                return choose_move(
-                    board,
-                    is_attacker,
-                    deadline,
-                    evaluate,
-                    initial_seen=self.seen_positions,
-                )
-            except Exception:
-                return self._fallback_move(board, is_attacker)
+                move = self._fallback_move(board, is_attacker)
+            else:
+                deadline = start + self._allowance()
+                try:
+                    move = choose_move(
+                        board, is_attacker, deadline, evaluate,
+                        initial_seen=self.seen_positions,
+                    )
+                except Exception:
+                    move = self._fallback_move(board, is_attacker)
+
+            child = apply_legal_move(board, move)
+            self.seen_positions.add(state_key(child, not is_attacker))
+            return move
         finally:
             self.remaining_seconds -= perf_counter() - start

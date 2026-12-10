@@ -77,7 +77,7 @@ def _defender_can_reach(
     row: int,
     col: int,
 ) -> bool:
-    """Return whether a defender slide or king step can land on the square."""
+    """Return whether a defender or the king can slide to the empty square."""
     king_row, king_col = king
     if abs(row - king_row) + abs(col - king_col) == 1:
         return True
@@ -92,7 +92,7 @@ def _defender_can_reach(
                 next_col += dc
                 continue
             if piece != ".":
-                if piece == "D":
+                if piece in ("D", "K"):
                     return True
                 break
             next_row += dr
